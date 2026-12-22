@@ -8,114 +8,102 @@ trait Moderatable
 
     /**
      * Boot the soft deleting trait for a model.
-     *
-     * @return void
      */
-    public static function bootModeratable()
+    public static function bootModeratable(): void
     {
-        static::addGlobalScope(new ModerationScope);
+        static::addGlobalScope(new ModerationScope());
     }
 
     /**
-     * Change resource status to Approved
+     * Change resource status to Approved.
      *
-     * @param $id
+     * @param mixed $id
+     *
      * @return mixed
      */
     public static function approve($id)
     {
-        return (new static)
+        return (new static())
             ->newQueryWithoutScope(new ModerationScope())
             ->approve($id);
     }
 
     /**
-     * Change resource status to Rejected
+     * Change resource status to Rejected.
      *
-     * @param  null  $id
+     * @param null $id
+     *
      * @return mixed
      */
     public static function reject($id)
     {
-        return (new static)
+        return (new static())
             ->newQueryWithoutScope(new ModerationScope())
             ->reject($id);
     }
 
     /**
-     * Change resource status to Postpone
+     * Change resource status to Postpone.
      *
-     * @param  null  $id
+     * @param null $id
+     *
      * @return mixed
      */
     public static function postpone($id)
     {
-        return (new static)
+        return (new static())
             ->newQueryWithoutScope(new ModerationScope())
             ->postpone($id);
     }
 
     /**
-     * Change Instance's status to Approved
+     * Change Instance's status to Approved.
      *
      * @return mixed
      */
     public function markApproved()
     {
-        $new = (new static)
-            ->newQueryWithoutScope(new ModerationScope())
-            ->approve($this->id);
-
-        return $this->setRawAttributes($new->attributesToArray());
+        return $this->syncModeration(
+            (new static())->newQueryWithoutScope(new ModerationScope())->approve($this->getKey()),
+        );
     }
 
     /**
-     * Change Instance's status to Rejected
+     * Change Instance's status to Rejected.
      *
      * @return mixed
      */
     public function markRejected()
     {
-        $new = (new static)
-            ->newQueryWithoutScope(new ModerationScope())
-            ->reject($this->id);
-
-        return $this->setRawAttributes($new->attributesToArray());
+        return $this->syncModeration(
+            (new static())->newQueryWithoutScope(new ModerationScope())->reject($this->getKey()),
+        );
     }
 
     /**
-     * Change Instance's status to Postponed
+     * Change Instance's status to Postponed.
      *
      * @return mixed
      */
     public function markPostponed()
     {
-        $new = (new static)
-            ->newQueryWithoutScope(new ModerationScope())
-            ->postpone($this->id);
-
-        return $this->setRawAttributes($new->attributesToArray());
+        return $this->syncModeration(
+            (new static())->newQueryWithoutScope(new ModerationScope())->postpone($this->getKey()),
+        );
     }
 
     /**
-     * Change Instance's status to Pending
+     * Change Instance's status to Pending.
      *
      * @return mixed
      */
     public function markPending()
     {
-        $new = (new static)
-            ->newQueryWithoutScope(new ModerationScope())
-            ->pend($this->id);
-
-        return $this->setRawAttributes($new->attributesToArray());
+        return $this->syncModeration(
+            (new static())->newQueryWithoutScope(new ModerationScope())->pend($this->getKey()),
+        );
     }
 
-    /**
-     * Determine if the model instance has been approved.
-     *
-     * @return bool
-     */
     public function isApproved()
     {
         return $this->{$this->getStatusColumn()} == Status::APPROVED;
@@ -217,8 +205,26 @@ trait Moderatable
      *
      * @return string
      */
-    public function getDates()
+    /**
+     * Cast the moderated-at column to a date (instead of overriding getDates()).
+     */
+    public function initializeModeratable(): void
     {
-        return array_merge(parent::getDates(), [$this->getModeratedAtColumn()]);
+        if ($column = $this->getModeratedAtColumn()) {
+            $this->mergeCasts([$column => 'datetime']);
+        }
+    }
+
+    /**
+     * Determine if the model instance has been approved.
+     *
+     * @return bool
+     */
+    /**
+     * Take the saved row: raw attributes (attributesToArray() put serialized dates in them), nothing dirty.
+     */
+    protected function syncModeration(self $moderated): static
+    {
+        return $this->setRawAttributes($moderated->getAttributes(), true);
     }
 }
