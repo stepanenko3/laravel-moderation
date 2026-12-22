@@ -11,7 +11,7 @@ trait ModerationQueryBuilder
      */
     public static function pending()
     {
-        return (new static)
+        return (new static())
             ->newQueryWithoutScope(new ModerationScope())
             ->pending();
     }
@@ -23,7 +23,7 @@ trait ModerationQueryBuilder
      */
     public static function rejected()
     {
-        return (new static)
+        return (new static())
             ->newQueryWithoutScope(new ModerationScope())
             ->rejected();
     }
@@ -35,7 +35,7 @@ trait ModerationQueryBuilder
      */
     public static function postponed()
     {
-        return (new static)
+        return (new static())
             ->newQueryWithoutScope(new ModerationScope())
             ->postponed();
     }
@@ -47,7 +47,7 @@ trait ModerationQueryBuilder
      */
     public static function withPending()
     {
-        return (new static)
+        return (new static())
             ->newQueryWithoutScope(new ModerationScope())
             ->withPending();
     }
@@ -59,7 +59,7 @@ trait ModerationQueryBuilder
      */
     public static function withRejected()
     {
-        return (new static)
+        return (new static())
             ->newQueryWithoutScope(new ModerationScope())
             ->withRejected();
     }
@@ -71,7 +71,7 @@ trait ModerationQueryBuilder
      */
     public static function withPostponed()
     {
-        return (new static)
+        return (new static())
             ->newQueryWithoutScope(new ModerationScope())
             ->withPostponed();
     }
@@ -83,7 +83,7 @@ trait ModerationQueryBuilder
      */
     public static function withAnyStatus()
     {
-        return (new static)
+        return (new static())
             ->newQueryWithoutScope(new ModerationScope());
     }
 }

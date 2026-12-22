@@ -28,12 +28,8 @@ class ModerationScope implements Scope
 
     /**
      * Apply the scope to a given Eloquent query builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @param  \Illuminate\Database\Eloquent\Model  $model
-     * @return void
      */
-    public function apply(Builder $builder, Model $model)
+    public function apply(Builder $builder, Model $model): void
     {
         $strict = (isset($model::$strictModeration))
             ? $model::$strictModeration
@@ -52,12 +48,8 @@ class ModerationScope implements Scope
      * Remove the scope from the given Eloquent query builder.
      *
      * (This method exists in order to achieve compatibility with laravel 5.1.*)
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @param  \Illuminate\Database\Eloquent\Model  $model
-     * @return void
      */
-    public function remove(Builder $builder, Model $model)
+    public function remove(Builder $builder, Model $model): void
     {
         $builder->withoutGlobalScope($this);
 
@@ -87,11 +79,8 @@ class ModerationScope implements Scope
 
     /**
      * Extend the query builder with the needed functions.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    public function extend(Builder $builder)
+    public function extend(Builder $builder): void
     {
         foreach ($this->extensions as $extension) {
             $this->{"add{$extension}"}($builder);
@@ -100,11 +89,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the with-pending extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addWithPending(Builder $builder)
+    protected function addWithPending(Builder $builder): void
     {
         $builder->macro('withPending', function (Builder $builder) {
             $this->remove($builder, $builder->getModel());
@@ -115,11 +101,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the with-rejected extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addWithRejected(Builder $builder)
+    protected function addWithRejected(Builder $builder): void
     {
         $builder->macro('withRejected', function (Builder $builder) {
             $this->remove($builder, $builder->getModel());
@@ -133,11 +116,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the with-postpone extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addWithPostponed(Builder $builder)
+    protected function addWithPostponed(Builder $builder): void
     {
         $builder->macro('withPostponed', function (Builder $builder) {
             $this->remove($builder, $builder->getModel());
@@ -151,11 +131,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the with-any-status extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addWithAnyStatus(Builder $builder)
+    protected function addWithAnyStatus(Builder $builder): void
     {
         $builder->macro('withAnyStatus', function (Builder $builder) {
             $this->remove($builder, $builder->getModel());
@@ -166,11 +143,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the Approved extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addApproved(Builder $builder)
+    protected function addApproved(Builder $builder): void
     {
         $builder->macro('approved', function (Builder $builder) {
             $model = $builder->getModel();
@@ -185,11 +159,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the Pending extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addPending(Builder $builder)
+    protected function addPending(Builder $builder): void
     {
         $builder->macro('pending', function (Builder $builder) {
             $model = $builder->getModel();
@@ -204,11 +175,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the Rejected extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addRejected(Builder $builder)
+    protected function addRejected(Builder $builder): void
     {
         $builder->macro('rejected', function (Builder $builder) {
             $model = $builder->getModel();
@@ -223,11 +191,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the Postponed extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addPostponed(Builder $builder)
+    protected function addPostponed(Builder $builder): void
     {
         $builder->macro('postponed', function (Builder $builder) {
             $model = $builder->getModel();
@@ -242,11 +207,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the Approve extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addApprove(Builder $builder)
+    protected function addApprove(Builder $builder): void
     {
         $builder->macro('approve', function (Builder $builder, $id = null) {
             $builder->withAnyStatus();
@@ -257,11 +219,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the Reject extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addReject(Builder $builder)
+    protected function addReject(Builder $builder): void
     {
         $builder->macro('reject', function (Builder $builder, $id = null) {
             $builder->withAnyStatus();
@@ -272,11 +231,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the Postpone extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addPostpone(Builder $builder)
+    protected function addPostpone(Builder $builder): void
     {
         $builder->macro('postpone', function (Builder $builder, $id = null) {
             $builder->withAnyStatus();
@@ -287,11 +243,8 @@ class ModerationScope implements Scope
 
     /**
      * Add the Postpone extension to the builder.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @return void
      */
-    protected function addPend(Builder $builder)
+    protected function addPend(Builder $builder): void
     {
         $builder->macro('pend', function (Builder $builder, $id = null) {
             $builder->withAnyStatus();
@@ -303,27 +256,26 @@ class ModerationScope implements Scope
     /**
      * Get the "deleted at" column for the builder.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
      * @return string
      */
     protected function getStatusColumn(Builder $builder)
     {
         if ($builder->getQuery()->joins && count($builder->getQuery()->joins) > 0) {
             return $builder->getModel()->getQualifiedStatusColumn();
-        } else {
-            return $builder->getModel()->getStatusColumn();
         }
+
+        return $builder->getModel()->getStatusColumn();
     }
 
     /**
      * Remove scope constraint from the query.
      *
-     * @param $query
-     * @param  int  $key
+     * @param int $key
+     * @param mixed $query
      *
      * @internal param \Illuminate\Database\Query\Builder $builder
      */
-    protected function removeWhere($query, $key)
+    protected function removeWhere($query, $key): void
     {
         unset($query->wheres[$key]);
 
@@ -333,12 +285,12 @@ class ModerationScope implements Scope
     /**
      * Remove scope constraint from the query.
      *
-     * @param $query
-     * @param  int  $key
+     * @param int $key
+     * @param mixed $query
      *
      * @internal param \Illuminate\Database\Query\Builder $builder
      */
-    protected function removeBinding($query, $key)
+    protected function removeBinding($query, $key): void
     {
         $bindings = $query->getRawBindings()['where'];
 
@@ -347,22 +299,36 @@ class ModerationScope implements Scope
         $query->setBindings($bindings);
     }
 
+    protected function isModerationConstraint(array $where, $column)
+    {
+        if (isset($where['column'])) {
+            return $where['column'] == $column;
+        }
+
+        return false;
+    }
+
     /**
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
-     * @param $id
-     * @param $status
+     * @param mixed $id
+     * @param mixed $status
+     *
      * @return bool|int
      */
     private function updateModerationStatus(Builder $builder, $id, $status)
     {
-        //If $id parameter is passed then update the specified model
+        $model = $builder->getModel();
+
+        // If $id parameter is passed then update the specified model
         if ($id) {
-            $model = $builder->find($id);
+            $model = $builder->findOrFail($id);
+
             $model->{$model->getStatusColumn()} = $status;
             $model->{$model->getModeratedAtColumn()} = now();
-            //if moderated_by in enabled then append it to the update
-            if ($moderated_by = $model->getModeratedByColumn()) {
-                $model->{$moderated_by} = user()->getKey();
+
+            // if moderated_by in enabled then append it to the update
+            if ($moderatedBy = $model->getModeratedByColumn()) {
+                // No user in a queue job or a console command.
+                $model->{$moderatedBy} = auth()->id();
             }
 
             $model->save();
@@ -371,30 +337,15 @@ class ModerationScope implements Scope
         }
 
         $update = [
-            $builder->getModel()->getStatusColumn() => $status,
-            $builder->getModel()->getModeratedAtColumn() => now(),
+            $model->getStatusColumn() => $status,
+            $model->getModeratedAtColumn() => now(),
         ];
-        //if moderated_by in enabled then append it to the update
-        if ($moderated_by = $builder->getModel()->getModeratedByColumn()) {
-            $update[$builder->getModel()->getModeratedByColumn()] = user()->getKey();
+
+        // if moderated_by in enabled then append it to the update
+        if ($moderatedBy = $model->getModeratedByColumn()) {
+            $update[$moderatedBy] = auth()->id();
         }
 
         return $builder->update($update);
-    }
-
-    /**
-     * Determine if the given where clause is a moderation constraint.
-     *
-     * @param  array  $where
-     * @param  string  $column
-     * @return bool
-     */
-    protected function isModerationConstraint(array $where, $column)
-    {
-        if (isset($where['column'])) {
-            return $where['column'] == $column;
-        }
-
-        return false;
     }
 }

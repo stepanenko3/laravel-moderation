@@ -6,24 +6,16 @@ use Illuminate\Support\ServiceProvider;
 
 class ModerationServiceProvider extends ServiceProvider
 {
-    /**
-     * Bootstrap the application services.
-     *
-     * @return void
-     */
-    public function boot()
+    public function register(): void
+    {
+        // The defaults apply without publishing the config.
+        $this->mergeConfigFrom(__DIR__ . '/config/moderation.php', 'moderation');
+    }
+
+    public function boot(): void
     {
         $this->publishes([
             __DIR__ . '/config/moderation.php' => config_path('moderation.php'),
-        ], 'config');
-    }
-
-    /**
-     * Register the application services.
-     *
-     * @return void
-     */
-    public function register()
-    {
+        ], ['moderation-config', 'config']);
     }
 }

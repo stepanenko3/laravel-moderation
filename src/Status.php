@@ -4,11 +4,11 @@ namespace Stepanenko3\Moderation;
 
 class Status
 {
-    const PENDING = 0;
+    public const PENDING = 0;
 
-    const APPROVED = 1;
+    public const APPROVED = 1;
 
-    const REJECTED = 2;
+    public const REJECTED = 2;
 
-    const POSTPONED = 3;
+    public const POSTPONED = 3;
 }
